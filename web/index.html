@@ -63,7 +63,7 @@
 </main>
 <script>
 (()=>{
-const form=document.getElementById('intake');let step=1;const max=5;const recordIds={observation:crypto.randomUUID(),offering:crypto.randomUUID(),proposal:crypto.randomUUID()};
+const form=document.getElementById('intake');let step=1;const max=5;const recordIds={observation:crypto.randomUUID(),offering:crypto.randomUUID(),proposal:crypto.randomUUID(),classification:crypto.randomUUID()};
 const $=id=>document.getElementById(id);
 const val=id=>$(id).value.trim();
 function selectedKinds(){return [...document.querySelectorAll('input[name="kind"]:checked')].map(x=>x.value)}
@@ -73,7 +73,7 @@ const observation={id:recordIds.observation,record_type:"observation",created_at
 const offering={id:recordIds.offering,offering_kinds:selectedKinds(),name:val('offeringName')||val('title')||null,normalized_description:val('offeringDesc')||null,claimed_purpose:val('claimedPurpose')||null,assessed_function:val('assessedFunction')||null,status:val('offeringStatus'),dual_use_status:val('dualUse'),component_offering_ids:[],observation_ids:[observation.id],created_at:now,version:1};
 observation.offering_ids=[offering.id];
 const proposal={id:recordIds.proposal,label:val('category')||null,definition:val('definition')||null,inclusion_criteria:val('inclusion').split('\n').map(x=>x.trim()).filter(Boolean),exclusion_criteria:val('exclusion').split('\n').map(x=>x.trim()).filter(Boolean),counterexamples:val('counterexamples').split('\n').map(x=>x.trim()).filter(Boolean),rationale:val('rationale')||null,status:"candidate",supporting_offering_ids:[offering.id],confidence:val('confidence')||"not_assessed",version:1};
-return {prototype_notice:"Synthetic/demo data only; not a case record",observation,offering,facilitation_summary:val('facilitation')||null,participant_roles:val('roles')||null,represented_benefit:val('benefit')||null,impact_summary:val('impact')||null,outcome_status:val('outcome'),generalized_type_proposal:proposal,review:{verification_status:val('verification'),confidence:val('confidence'),notes:val('reviewNotes')||null,status:"not_reviewed"}};
+return {prototype_notice:"Synthetic/demo data only; not a case record",observation,offering,facilitation_summary:val('facilitation')||null,participant_roles:val('roles')||null,represented_benefit:val('benefit')||null,impact_summary:val('impact')||null,outcome_status:val('outcome'),generalized_type_proposal:proposal,classification_proposal:{id:recordIds.classification,offering_id:offering.id,candidate_type_id:proposal.id,proposal_action:"propose_new",rationale:val("rationale")||"Candidate category requires analyst rationale before acceptance.",supporting_observation_ids:[observation.id],contradictory_observation_ids:[],matched_dimensions:[],missing_dimensions:[],conflicting_dimensions:[],confidence:val("confidence")||"not_assessed",status:"pending_review",taxonomy_version:1,author_id:null,reviewer_id:null,reviewed_at:null,version:1},review:{verification_status:val('verification'),confidence:val('confidence'),notes:val('reviewNotes')||null,status:"not_reviewed"}};
 }
 function updateSuggestions(){
 const kinds=selectedKinds();const desc=(val('description')+' '+val('offeringDesc')).toLowerCase();let prompts=[];
