@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Criminal Offerings Registry — Intake Prototype</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#202733;background:#f4f6f8}*{box-sizing:border-box}body{margin:0}header{background:#17283d;color:white;padding:1.3rem max(1rem,calc((100% - 1050px)/2))}header p{color:#d3deea;max-width:780px}.wrap{max-width:1050px;margin:1.4rem auto;padding:0 1rem}.notice{background:#fff4d8;border:1px solid #e5c66c;padding:1rem;border-radius:9px;margin-bottom:1rem}.panel{background:white;border:1px solid #d9e0e7;border-radius:10px;padding:1.2rem;margin:1rem 0}.steps{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0}.step{border:1px solid #ccd5df;border-radius:99px;padding:.35rem .7rem;font-size:.85rem}.step.active{background:#e5eef9;border-color:#52769d;font-weight:650}label{display:block;font-weight:600;margin:.8rem 0 .25rem}input,select,textarea{width:100%;padding:.65rem;border:1px solid #aeb9c5;border-radius:6px;font:inherit;background:white}textarea{min-height:90px}small,.hint{color:#586777;font-size:.9rem}fieldset{border:1px solid #d9e0e7;border-radius:8px;margin:1rem 0;padding:.8rem}legend{font-weight:700;padding:0 .3rem}.checks{display:flex;gap:1rem;flex-wrap:wrap}.checks label{font-weight:400;margin:.3rem}.checks input{width:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}button{border:0;border-radius:7px;padding:.7rem 1rem;background:#244d75;color:white;font:inherit;cursor:pointer}button.secondary{background:#e6ebf0;color:#233447}button:disabled{opacity:.45;cursor:not-allowed}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101d2a;color:#e8f0f8;padding:1rem;border-radius:8px;max-height:420px;overflow:auto}.hidden{display:none}.status{font-weight:650;color:#225d42}.error{color:#9d2c2c}.tag{display:inline-block;background:#edf1f5;border-radius:4px;padding:.1rem .4rem;margin:.1rem}
+</style>
+</head>
+<body>
+<header><h1>Criminal Offerings Intelligence Registry</h1><p>Modular intake prototype — capture a specific observed offering, then propose a separate generalized category for human review.</p></header>
+<main class="wrap">
+<div class="notice"><strong>Prototype / synthetic data only.</strong> This static demonstration has no secure backend, authentication, access controls, audit service, or evidence repository. Do not enter real case data, personal information, credentials, or sensitive investigative details. Entries remain in this page's memory only and are not transmitted.</div>
+<div class="steps"><span class="step active" id="s1">1. Observation</span><span class="step" id="s2">2. Offering</span><span class="step" id="s3">3. Facilitation & impact</span><span class="step" id="s4">4. Generalization</span><span class="step" id="s5">5. Review</span></div>
+<form id="intake">
+<section class="panel" data-step="1">
+<h2>1. Initial observation</h2><p class="hint">Record what the source presented, not an assumed conclusion.</p>
+<label for="title">Observed title or neutral label</label><input id="title" maxlength="300" placeholder="Short neutral label">
+<label for="description">Source-faithful description / summary</label><textarea id="description" maxlength="5000" placeholder="Describe the representation at a high level. Avoid procedural instructions."></textarea>
+<fieldset><legend>Offering kinds (select all that apply)</legend><div class="checks">
+<label><input type="checkbox" name="kind" value="product"> Product</label><label><input type="checkbox" name="kind" value="service"> Service</label><label><input type="checkbox" name="kind" value="opportunity"> Opportunity</label><label><input type="checkbox" name="kind" value="information"> Information</label><label><input type="checkbox" name="kind" value="access"> Access</label><label><input type="checkbox" name="kind" value="package"> Package / bundle</label><label><input type="checkbox" name="kind" value="unknown"> Unknown</label>
+</div></fieldset>
+<div class="grid"><div><label for="observedAt">When observed</label><input id="observedAt" type="datetime-local"></div><div><label for="jurisdiction">Jurisdiction / broad scope</label><input id="jurisdiction" maxlength="200" placeholder="Unknown is acceptable"></div></div>
+<label for="sourceType">Source status</label><select id="sourceType"><option value="unknown">Unknown</option><option value="direct_observation">Direct observation</option><option value="attributed_claim">Claim attributed to source</option><option value="third_party_report">Third-party report</option><option value="derived_summary">Derived summary</option></select>
+<label for="sourceRef">Evidence/source reference key (opaque ID, UUID, or approved reference; never sensitive source content)</label><input id="sourceRef" maxlength="200" placeholder="Optional controlled reference">
+</section>
+<section class="panel hidden" data-step="2">
+<h2>2. Specific offering</h2><p class="hint">An offering record describes the particular item or proposal represented by one or more observations.</p>
+<label for="offeringName">Working name</label><input id="offeringName" maxlength="300">
+<label for="offeringDesc">Normalized description</label><textarea id="offeringDesc" maxlength="5000" placeholder="Neutral summary of what is represented as offered."></textarea>
+<div class="grid"><div><label for="claimedPurpose">Claimed purpose</label><textarea id="claimedPurpose" maxlength="2000"></textarea></div><div><label for="assessedFunction">Assessed function (if any)</label><textarea id="assessedFunction" maxlength="2000" placeholder="Keep inference separate from source claims."></textarea></div></div>
+<label for="offeringStatus">Observed / reported status</label><select id="offeringStatus"><option value="unknown">Unknown</option><option value="advertised">Advertised</option><option value="solicited">Solicited</option><option value="attempted">Attempted</option><option value="reported_completed">Reported completed</option><option value="delivered">Delivered</option><option value="withdrawn">Withdrawn</option><option value="interrupted">Interrupted</option></select>
+<label for="dualUse">Dual-use assessment</label><select id="dualUse"><option value="not_assessed">Not assessed</option><option value="apparently_legitimate">Apparently legitimate uses identified</option><option value="dual_use">Dual-use / context-dependent</option><option value="restricted_or_prohibited_by_law">Potentially restricted (requires legal review)</option><option value="unclear">Unclear</option></select>
+</section>
+<section class="panel hidden" data-step="3">
+<h2>3. Facilitation, participants and impact</h2><p class="hint">Capture how the source represents the relationships. Do not infer identity, agreement, or causation from association alone.</p>
+<label for="facilitation">How is another product, service, information item, or access offering represented as supporting the opportunity?</label><textarea id="facilitation" maxlength="3000" placeholder="High-level description of the claimed relationship only."></textarea>
+<label for="roles">Observed or attributed participant roles</label><input id="roles" maxlength="500" placeholder="e.g., advertiser, broker, provider, intended customer; identity may be unknown">
+<label for="benefit">Represented benefit or outcome</label><textarea id="benefit" maxlength="1500"></textarea>
+<label for="impact">Potential or reported affected-party categories / impact</label><textarea id="impact" maxlength="1500" placeholder="Separate potential impact from reported or verified impact."></textarea>
+<label for="outcome">Outcome status</label><select id="outcome"><option value="unknown">Unknown</option><option value="proposed_only">Proposed only</option><option value="attempted">Attempted</option><option value="reported">Reported outcome</option><option value="corroborated">Corroborated outcome</option><option value="disputed">Disputed</option></select>
+</section>
+<section class="panel hidden" data-step="4">
+<h2>4. Generalized category proposal</h2><p class="hint">The system suggests candidate categories based on broad descriptive features only. Suggestions are not findings.</p>
+<label for="category">Proposed generalized type</label><input id="category" maxlength="300" placeholder="A reusable, neutral category label">
+<label for="definition">Proposed definition</label><textarea id="definition" maxlength="4000" placeholder="What is included, in neutral and discriminating terms?"></textarea>
+<div class="grid"><div><label for="inclusion">Inclusion characteristics</label><textarea id="inclusion" maxlength="1500"></textarea></div><div><label for="exclusion">Exclusions / boundary cases</label><textarea id="exclusion" maxlength="1500"></textarea></div></div>
+<label for="counterexamples">Counterexamples or alternative explanations</label><textarea id="counterexamples" maxlength="1500"></textarea>
+<label for="rationale">Why this category rather than an existing or broader category?</label><textarea id="rationale" maxlength="2000"></textarea>
+<div id="suggestions" class="panel"><strong>Candidate category prompts</strong><p class="hint">Complete the observed description and offering kind to see broad prompts. No automatic classification is made.</p></div>
+</section>
+<section class="panel hidden" data-step="5">
+<h2>5. Review and data preview</h2>
+<label for="verification">Verification status</label><select id="verification"><option value="unverified">Unverified</option><option value="partially_correlated">Partially correlated</option><option value="corroborated">Corroborated</option><option value="verified_for_defined_fact">Verified for a defined fact only</option><option value="disputed">Disputed</option><option value="unknown">Unknown</option></select>
+<label for="confidence">Analyst confidence</label><select id="confidence"><option value="not_assessed">Not assessed</option><option value="very_low">Very low</option><option value="low">Low</option><option value="moderate">Moderate</option><option value="high">High</option></select>
+<label for="reviewNotes">Review notes / unresolved questions</label><textarea id="reviewNotes" maxlength="3000"></textarea>
+<p class="hint">The preview below is a draft record in this browser session. It is not submitted to a server and has no legal or evidentiary status.</p>
+<pre id="preview">{}</pre><p id="validation" class="error" role="status"></p>
+</section>
+<div class="actions"><button type="button" class="secondary" id="back" disabled>Back</button><button type="button" id="next">Continue</button><button type="button" id="refresh" class="secondary hidden">Refresh preview</button></div>
+</form>
+<p id="done" class="status" role="status"></p>
+</main>
+<script>
+(()=>{
+const form=document.getElementById('intake');let step=1;const max=5;const recordIds={observation:crypto.randomUUID(),offering:crypto.randomUUID(),proposal:crypto.randomUUID(),classification:crypto.randomUUID()};
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+function selectedKinds(){return [...document.querySelectorAll('input[name="kind"]:checked')].map(x=>x.value)}
+function record(){
+const now=new Date().toISOString();
+const observation={id:recordIds.observation,record_type:"observation",created_at:now,observed_at:$('observedAt').value?new Date($('observedAt').value).toISOString():null,record_status:"draft",source_status:val('sourceType'),verification_status:val('verification')||"unverified",offering_kinds:selectedKinds(),observed_title:val('title')||null,observed_description:val('description')||null,normalized_description:val('offeringDesc')||null,jurisdiction:val('jurisdiction')||null,source_reference_ids:val('sourceRef')?[val('sourceRef')]:[],offering_ids:[],confidence:val('confidence')||"not_assessed",version:1};
+const offering={id:recordIds.offering,offering_kinds:selectedKinds(),name:val('offeringName')||val('title')||null,normalized_description:val('offeringDesc')||null,claimed_purpose:val('claimedPurpose')||null,assessed_function:val('assessedFunction')||null,status:val('offeringStatus'),dual_use_status:val('dualUse'),component_offering_ids:[],observation_ids:[observation.id],created_at:now,version:1};
+observation.offering_ids=[offering.id];
+const proposal={id:recordIds.proposal,label:val('category')||null,definition:val('definition')||null,inclusion_criteria:val('inclusion').split('\n').map(x=>x.trim()).filter(Boolean),exclusion_criteria:val('exclusion').split('\n').map(x=>x.trim()).filter(Boolean),counterexamples:val('counterexamples').split('\n').map(x=>x.trim()).filter(Boolean),rationale:val('rationale')||null,status:"candidate",supporting_offering_ids:[offering.id],confidence:val('confidence')||"not_assessed",version:1};
+return {prototype_notice:"Synthetic/demo data only; not a case record",observation,offering,facilitation_summary:val('facilitation')||null,participant_roles:val('roles')||null,represented_benefit:val('benefit')||null,impact_summary:val('impact')||null,outcome_status:val('outcome'),generalized_type_proposal:proposal,classification_proposal:{id:recordIds.classification,offering_id:offering.id,candidate_type_id:proposal.id,proposal_action:"propose_new",rationale:val("rationale")||"Candidate category requires analyst rationale before acceptance.",supporting_observation_ids:[observation.id],contradictory_observation_ids:[],matched_dimensions:[],missing_dimensions:[],conflicting_dimensions:[],confidence:val("confidence")||"not_assessed",status:"pending_review",taxonomy_version:1,author_id:null,reviewer_id:null,reviewed_at:null,version:1},review:{verification_status:val('verification'),confidence:val('confidence'),notes:val('reviewNotes')||null,status:"not_reviewed"}};
+}
+function updateSuggestions(){
+const kinds=selectedKinds();const desc=(val('description')+' '+val('offeringDesc')).toLowerCase();let prompts=[];
+if(kinds.includes('opportunity'))prompts.push("Opportunity / solicitation pattern: define the represented participation and claimed outcome.");
+if(kinds.includes('information'))prompts.push("Information offering: distinguish the information product from any claimed use or facilitation.");
+if(kinds.includes('access'))prompts.push("Access-related offering: record the kind of access represented without recording credentials or access methods.");
+if(kinds.includes('service'))prompts.push("Service pattern: describe the advertised deliverable and whether the function is independently established.");
+if(kinds.includes('product'))prompts.push("Product pattern: preserve legitimate and dual-use contexts; do not classify the item as inherently criminal.");
+if(desc.includes('broker')||desc.includes('intermedi'))prompts.push("Intermediary role: distinguish the source's role claim from verified agency or control.");
+if(desc.includes('package')||kinds.includes('package'))prompts.push("Composite package: model each component separately and connect them with reviewed relationships.");
+$('suggestions').innerHTML='<strong>Candidate category prompts</strong><ul>'+prompts.map(p=>'<li>'+p+'</li>').join('')+'</ul><p class="hint">These are prompts for analyst consideration, not automated determinations.</p>';
+}
+function show(){
+document.querySelectorAll('[data-step]').forEach(el=>el.classList.toggle('hidden',Number(el.dataset.step)!==step));
+for(let i=1;i<=max;i++)$('s'+i).classList.toggle('active',i===step);
+$('back').disabled=step===1;$('next').textContent=step===max?'Finish review':'Continue';
+$('refresh').classList.toggle('hidden',step!==max);
+if(step===4)updateSuggestions();if(step===5)preview();
+}
+function preview(){$('preview').textContent=JSON.stringify(record(),null,2)}
+$('back').addEventListener('click',()=>{if(step>1){step--;show()}});
+$('next').addEventListener('click',()=>{
+$('validation').textContent='';
+if(step===1&&!selectedKinds().length){$('validation').textContent='Select at least one offering kind, or select Unknown.';return}
+if(step===max){preview();$('done').textContent='Review preview generated. This prototype does not submit or persist records.';return}
+step++;show();
+});
+$('refresh').addEventListener('click',preview);
+form.addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('input,textarea,select').forEach(el=>el.addEventListener('input',()=>{if(step===4)updateSuggestions();if(step===5)preview()}));
+show();
+})();
+</script>
+</body></html>

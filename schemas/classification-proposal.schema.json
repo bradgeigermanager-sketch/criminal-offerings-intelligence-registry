@@ -1,0 +1,26 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Generalized Offering Classification Proposal",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["id","offering_id","candidate_type_id","proposal_action","rationale","status","taxonomy_version","version"],
+  "properties":{
+    "id":{"type":"string","format":"uuid"},
+    "offering_id":{"type":"string","format":"uuid"},
+    "candidate_type_id":{"type":["string","null"],"format":"uuid"},
+    "proposal_action":{"enum":["accept_existing","propose_new","split_candidate","merge_candidate","defer","reject"]},
+    "rationale":{"type":"string","minLength":10,"maxLength":5000},
+    "supporting_observation_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "contradictory_observation_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "matched_dimensions":{"type":"array","items":{"type":"string"}},
+    "missing_dimensions":{"type":"array","items":{"type":"string"}},
+    "conflicting_dimensions":{"type":"array","items":{"type":"string"}},
+    "confidence":{"enum":["very_low","low","moderate","high","not_assessed"]},
+    "status":{"enum":["draft","pending_review","accepted","rejected","deferred","superseded"]},
+    "taxonomy_version":{"type":"integer","minimum":1},
+    "author_id":{"type":["string","null"]},
+    "reviewer_id":{"type":["string","null"]},
+    "reviewed_at":{"type":["string","null"],"format":"date-time"},
+    "version":{"type":"integer","minimum":1}
+  }
+}

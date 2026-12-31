@@ -1,0 +1,172 @@
+{
+  "manifest_version": 1,
+  "repository": "bradgeigermanager-sketch/criminal-offerings-intelligence-registry",
+  "branch_scope": "draft/initial-registry-framework",
+  "inventory_generated_at": "2026-12-31",
+  "files": [
+    {
+      "path": "README.md",
+      "kind": "documentation"
+    },
+    {
+      "path": "web/index.html",
+      "kind": "web-prototype"
+    },
+    {
+      "path": "data/intake-form-definition.json",
+      "kind": "form-definition"
+    },
+    {
+      "path": "docs/PROJECT_CHARTER.md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/architecture/RECORD_LIFECYCLE.md",
+      "kind": "architecture"
+    },
+    {
+      "path": "docs/architecture/COMPOSITE_OFFERINGS.md",
+      "kind": "architecture"
+    },
+    {
+      "path": "docs/architecture/API_CONTRACT.md",
+      "kind": "architecture"
+    },
+    {
+      "path": "docs/intake/INTAKE_SERIES.md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/intake/FIELD_DICTIONARY.md",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/classification/GENERALIZATION.md",
+      "kind": "classification"
+    },
+    {
+      "path": "docs/classification/MATCHING_AND_REVIEW.md",
+      "kind": "classification"
+    },
+    {
+      "path": "docs/classification/RELATIONSHIPS.md",
+      "kind": "classification"
+    },
+    {
+      "path": "docs/classification/TAXONOMY_GOVERNANCE.md",
+      "kind": "classification"
+    },
+    {
+      "path": "docs/governance/EVIDENCE_AND_PROVENANCE.md",
+      "kind": "governance"
+    },
+    {
+      "path": "docs/governance/SAFEGUARDS.md",
+      "kind": "governance"
+    },
+    {
+      "path": "docs/governance/REVIEW_WORKFLOWS.md",
+      "kind": "governance"
+    },
+    {
+      "path": "docs/governance/DATA_QUALITY_AND_ANOMALIES.md",
+      "kind": "governance"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_ROADMAP.md",
+      "kind": "documentation"
+    },
+    {
+      "path": "schemas/README.md",
+      "kind": "documentation"
+    },
+    {
+      "path": "schemas/intake-record.schema.json",
+      "kind": "json-schema"
+    },
+    {
+      "path": "schemas/offering.schema.json",
+      "kind": "json-schema"
+    },
+    {
+      "path": "schemas/generalized-offering-type.schema.json",
+      "kind": "json-schema"
+    },
+    {
+      "path": "schemas/relationship.schema.json",
+      "kind": "json-schema"
+    },
+    {
+      "path": "schemas/classification-proposal.schema.json",
+      "kind": "json-schema"
+    },
+    {
+      "path": "schemas/relationship-assertion.schema.json",
+      "kind": "json-schema"
+    },
+    {
+      "path": "data/taxonomies/offering-kinds.json",
+      "kind": "taxonomy"
+    },
+    {
+      "path": "data/taxonomies/offering-type-seed.json",
+      "kind": "taxonomy"
+    },
+    {
+      "path": "data/taxonomies/CHANGELOG.md",
+      "kind": "taxonomy-governance"
+    },
+    {
+      "path": "examples/illustrative-records.md",
+      "kind": "example"
+    },
+    {
+      "path": "tests/VALIDATION_PLAN.md",
+      "kind": "test-plan"
+    },
+    {
+      "path": "tests/INTAKE_ACCEPTANCE.md",
+      "kind": "acceptance-tests"
+    },
+    {
+      "path": "tests/QUALITY_RULES.md",
+      "kind": "quality-rules"
+    },
+    {
+      "path": "scripts/validate_registry.py",
+      "kind": "validation-script"
+    },
+    {
+      "path": ".github/workflows/schema-validation.yml",
+      "kind": "ci-workflow"
+    },
+    {
+      "path": "INVENTORY.md",
+      "kind": "inventory"
+    },
+    {
+      "path": "inventory/manifest.json",
+      "kind": "inventory"
+    },
+    {
+      "path": "ANOMALIES.md",
+      "kind": "anomaly-register"
+    },
+    {
+      "path": "web/explorer.html",
+      "kind": "web-prototype"
+    },
+    {
+      "path": "docs/architecture/REGISTRY_EXPLORER.md",
+      "kind": "architecture"
+    },
+    {
+      "path": "tests/EXPLORER_ACCEPTANCE.md",
+      "kind": "acceptance-tests"
+    }
+  ]
+}\n

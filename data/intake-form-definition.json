@@ -1,0 +1,21 @@
+{
+  "form_id": "offering-intake-v1",
+  "version": 1,
+  "status": "prototype",
+  "modules": [
+    {"id":"INT-01","title":"Initial observation","required_for_draft":["offering_kinds"],"fields":["observed_title","observed_description","observed_at","jurisdiction","source_status","source_reference_ids"]},
+    {"id":"INT-02","title":"Specific offering","when":"product in offering_kinds","fields":["name","normalized_description","claimed_purpose","assessed_function","status","dual_use_status"]},
+    {"id":"INT-03","title":"Service identification","when":"service in offering_kinds","fields":["name","normalized_description","claimed_purpose","assessed_function"]},
+    {"id":"INT-04","title":"Opportunity identification","when":"opportunity in offering_kinds","fields":["normalized_description","represented_benefit","outcome_status","impact_summary"]},
+    {"id":"INT-05","title":"Facilitation and enabling","when":"multiple offerings or represented support relationship","fields":["facilitation_summary","relationship_type","assertion_class","rationale"]},
+    {"id":"INT-06","title":"Commercial characteristics","when":"lawfully relevant and authorized","fields":["advertised_price","currency","payment_model","transaction_status"],"sensitive_values_prohibited":["credentials","private_keys","payment_secrets","illicit transaction instructions"]},
+    {"id":"INT-07","title":"Participants and entities","fields":["participant_roles","entity_reference_ids","identity_resolution_basis"]},
+    {"id":"INT-08","title":"Offense and legal references","fields":["jurisdiction","legal_reference_id","legal_review_status"],"review_required":true},
+    {"id":"INT-09","title":"Evidence and provenance","fields":["source_reference_ids","collection_timestamp","collector_reference","derivative_parent_ids"]},
+    {"id":"INT-10","title":"Victimization and impact","fields":["affected_party_categories","impact_summary","impact_status"]},
+    {"id":"INT-11","title":"Generalization and taxonomy","fields":["generalized_type_proposal","inclusion_criteria","exclusion_criteria","counterexamples","rationale"]},
+    {"id":"INT-12","title":"Review and disposition","fields":["verification_status","confidence","review_status","review_notes","disposition"]}
+  ],
+  "missingness": ["unknown","not_collected","withheld","not_applicable","pending_verification","disputed"],
+  "safety": {"synthetic_data_only":true,"no_case_data_in_public_demo":true,"no_automated_criminality_or_identity_determination":true}
+}

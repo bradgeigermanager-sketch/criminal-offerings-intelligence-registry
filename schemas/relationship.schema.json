@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Relationship Assertion",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["id","subject_id","object_id","relationship_type","assertion_class","status","version"],
+  "properties":{
+    "id":{"type":"string","format":"uuid"},
+    "subject_id":{"type":"string","format":"uuid"},
+    "object_id":{"type":"string","format":"uuid"},
+    "relationship_type":{"enum":["described_by_observation","classified_as","component_of","variant_of","similar_to","potentially_duplicate_of","offered_alongside","represented_as_supporting","assessed_as_facilitating","associated_with","advertised_by","provided_by","brokered_by","intended_for","affects_party_type","associated_with_offense_reference","contradicts_assessment","corroborates_assessment","supersedes","derived_from"]},
+    "assertion_class":{"enum":["observed","source_claim","analyst_inference","verified_fact","unknown"]},
+    "evidence_reference_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "rationale":{"type":["string","null"],"maxLength":5000},
+    "confidence":{"enum":["very_low","low","moderate","high","not_assessed"]},
+    "status":{"enum":["proposed","under_review","accepted","rejected","superseded"]},
+    "valid_from":{"type":["string","null"],"format":"date-time"},
+    "valid_to":{"type":["string","null"],"format":"date-time"},
+    "version":{"type":"integer","minimum":1}
+  }
+}
