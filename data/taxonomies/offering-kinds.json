@@ -1,0 +1,13 @@
+{
+  "taxonomy_id":"offering-kinds",
+  "version":1,
+  "values":[
+    {"id":"product","label":"Product","definition":"A tangible, digital, informational, or hybrid item represented as offered."},
+    {"id":"service","label":"Service","definition":"An activity or deliverable represented as being provided."},
+    {"id":"opportunity","label":"Opportunity","definition":"A proposed activity or participation arrangement represented as offering a benefit or outcome."},
+    {"id":"information","label":"Information","definition":"Information or data represented as available or supplied."},
+    {"id":"access","label":"Access","definition":"A claim or arrangement involving access to a person, organization, property, system, or resource."},
+    {"id":"package","label":"Package","definition":"A bundle of two or more subordinate offering components."},
+    {"id":"unknown","label":"Unknown","definition":"The offering kind cannot yet be determined."}
+  ]
+}
