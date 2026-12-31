@@ -1,0 +1,17 @@
+{
+  "taxonomy_id":"offering-types",
+  "version":1,
+  "status":"seed_vocabulary_not_legal_taxonomy",
+  "types":[
+    {"id":"OT-001","label":"Product offering","definition":"A represented tangible or digital item offered for transfer, use, or provision.","parent_id":null,"status":"seed"},
+    {"id":"OT-002","label":"Service offering","definition":"A represented activity or deliverable performed for or on behalf of another party.","parent_id":null,"status":"seed"},
+    {"id":"OT-003","label":"Information offering","definition":"Information, data, analysis, or informational access represented as a deliverable.","parent_id":null,"status":"seed"},
+    {"id":"OT-004","label":"Access offering","definition":"A representation that some form of access, permission, account, environment, or resource can be provided.","parent_id":null,"status":"seed"},
+    {"id":"OT-005","label":"Opportunity offering","definition":"A solicitation or representation inviting participation in an activity or proposed outcome.","parent_id":null,"status":"seed"},
+    {"id":"OT-006","label":"Intermediary offering","definition":"A represented matching, brokerage, referral, recruitment, or intermediary function.","parent_id":null,"status":"seed"},
+    {"id":"OT-007","label":"Composite offering","definition":"A represented bundle containing two or more separately identifiable offering components.","parent_id":null,"status":"seed"},
+    {"id":"OT-008","label":"Infrastructure or support offering","definition":"A broadly described supporting resource or service represented as enabling another offering or activity.","parent_id":null,"status":"seed"},
+    {"id":"OT-009","label":"Unknown or unclassified offering","definition":"An offering whose kind cannot yet be reliably characterized.","parent_id":null,"status":"seed"}
+  ],
+  "governance":{"acceptance_requires_steward_review":true,"not_a_legal_offense_taxonomy":true,"do_not_infer_criminality_from_type":true}
+}
