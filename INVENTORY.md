@@ -1,29 +1,22 @@
 # Repository Inventory
 
-Human-readable inventory maintained alongside inventory/manifest.json.
+Human-readable inventory maintained alongside inventory/manifest.json. The manifest is the path-level registry; this document groups files by function.
 
-| Path | Purpose |
+| Area | Files / purpose |
 |---|---|
-| README.md | Project overview and navigation |
-| web/index.html | Synthetic-data-only browser intake prototype |
-| data/intake-form-definition.json | Twelve-module machine-readable form definition |
-| docs/PROJECT_CHARTER.md | Goals, scope, roles, success criteria |
-| docs/ARCHITECTURE.md | Logical architecture |
-| docs/intake/INTAKE_SERIES.md | Twelve modules and specialized forms |
-| docs/intake/FIELD_DICTIONARY.md | Field semantics and missingness |
-| docs/classification/GENERALIZATION.md | Specific-to-general taxonomy |
-| docs/classification/MATCHING_AND_REVIEW.md | Candidate retrieval and human review |
-| docs/classification/RELATIONSHIPS.md | Typed relationship model |
-| docs/governance/EVIDENCE_AND_PROVENANCE.md | Evidence provenance |
-| docs/governance/SAFEGUARDS.md | Privacy, security, responsible use |
-| docs/IMPLEMENTATION_ROADMAP.md | Phased implementation |
-| schemas/ | JSON Schema definitions |
-| data/taxonomies/ | Controlled vocabularies |
-| examples/ | Fictional examples |
-| tests/VALIDATION_PLAN.md | Validation and benchmarking |
-| tests/INTAKE_ACCEPTANCE.md | Prototype and production acceptance criteria |
-| .github/workflows/schema-validation.yml | JSON Schema CI validation |
-| inventory/manifest.json | Machine-readable inventory |
-| ANOMALIES.md | Open questions and anomalies |
+| Project | README.md; docs/PROJECT_CHARTER.md; docs/ARCHITECTURE.md |
+| Browser prototype | web/index.html — synthetic-data-only intake demonstration |
+| Intake | docs/intake/INTAKE_SERIES.md; docs/intake/FIELD_DICTIONARY.md; data/intake-form-definition.json |
+| Record architecture | docs/architecture/RECORD_LIFECYCLE.md; docs/architecture/COMPOSITE_OFFERINGS.md; docs/architecture/API_CONTRACT.md |
+| Classification | docs/classification/GENERALIZATION.md; MATCHING_AND_REVIEW.md; TAXONOMY_GOVERNANCE.md; RELATIONSHIPS.md |
+| Governance | docs/governance/EVIDENCE_AND_PROVENANCE.md; SAFEGUARDS.md; REVIEW_WORKFLOWS.md; DATA_QUALITY_AND_ANOMALIES.md |
+| Schemas | schemas/*.schema.json and schemas/README.md |
+| Taxonomy | data/taxonomies/offering-kinds.json; offering-type-seed.json; CHANGELOG.md |
+| Examples | examples/illustrative-records.md |
+| Tests and validation | tests/VALIDATION_PLAN.md; INTAKE_ACCEPTANCE.md; QUALITY_RULES.md; scripts/validate_registry.py |
+| Automation | .github/workflows/schema-validation.yml |
+| Registry maintenance | inventory/manifest.json; ANOMALIES.md |
 
-Scope: tracked files on the initial framework branch. Reconcile this table and manifest after each structural change. Do not infer completeness from partial directory listings.
+The manifest enumerates the tracked files for this branch. Run `python scripts/validate_registry.py` to validate JSON Schema syntax, JSON documents, and listed manifest paths. This does not yet prove application behavior or inventory completeness against every Git-tracked file.
+
+Do not infer completeness from partial directory listings. Review additions, removals, renames, unexplained files, and scope anomalies before changing or deleting project content.
