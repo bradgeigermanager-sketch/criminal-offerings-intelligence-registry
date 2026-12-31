@@ -25,6 +25,18 @@
       "kind": "documentation"
     },
     {
+      "path": "docs/architecture/RECORD_LIFECYCLE.md",
+      "kind": "architecture"
+    },
+    {
+      "path": "docs/architecture/COMPOSITE_OFFERINGS.md",
+      "kind": "architecture"
+    },
+    {
+      "path": "docs/architecture/API_CONTRACT.md",
+      "kind": "architecture"
+    },
+    {
       "path": "docs/intake/INTAKE_SERIES.md",
       "kind": "documentation"
     },
@@ -34,23 +46,35 @@
     },
     {
       "path": "docs/classification/GENERALIZATION.md",
-      "kind": "documentation"
+      "kind": "classification"
     },
     {
       "path": "docs/classification/MATCHING_AND_REVIEW.md",
-      "kind": "documentation"
+      "kind": "classification"
     },
     {
       "path": "docs/classification/RELATIONSHIPS.md",
-      "kind": "documentation"
+      "kind": "classification"
+    },
+    {
+      "path": "docs/classification/TAXONOMY_GOVERNANCE.md",
+      "kind": "classification"
     },
     {
       "path": "docs/governance/EVIDENCE_AND_PROVENANCE.md",
-      "kind": "documentation"
+      "kind": "governance"
     },
     {
       "path": "docs/governance/SAFEGUARDS.md",
-      "kind": "documentation"
+      "kind": "governance"
+    },
+    {
+      "path": "docs/governance/REVIEW_WORKFLOWS.md",
+      "kind": "governance"
+    },
+    {
+      "path": "docs/governance/DATA_QUALITY_AND_ANOMALIES.md",
+      "kind": "governance"
     },
     {
       "path": "docs/IMPLEMENTATION_ROADMAP.md",
@@ -81,8 +105,20 @@
       "kind": "json-schema"
     },
     {
+      "path": "schemas/relationship-assertion.schema.json",
+      "kind": "json-schema"
+    },
+    {
       "path": "data/taxonomies/offering-kinds.json",
       "kind": "taxonomy"
+    },
+    {
+      "path": "data/taxonomies/offering-type-seed.json",
+      "kind": "taxonomy"
+    },
+    {
+      "path": "data/taxonomies/CHANGELOG.md",
+      "kind": "taxonomy-governance"
     },
     {
       "path": "examples/illustrative-records.md",
@@ -97,6 +133,18 @@
       "kind": "acceptance-tests"
     },
     {
+      "path": "tests/QUALITY_RULES.md",
+      "kind": "quality-rules"
+    },
+    {
+      "path": "scripts/validate_registry.py",
+      "kind": "validation-script"
+    },
+    {
+      "path": ".github/workflows/schema-validation.yml",
+      "kind": "ci-workflow"
+    },
+    {
       "path": "INVENTORY.md",
       "kind": "inventory"
     },
@@ -107,10 +155,6 @@
     {
       "path": "ANOMALIES.md",
       "kind": "anomaly-register"
-    },
-    {
-      "path": ".github/workflows/schema-validation.yml",
-      "kind": "ci-workflow"
     }
   ]
 }
