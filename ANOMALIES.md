@@ -17,7 +17,7 @@
 | AN-013 | API and persistence service are design-only | Open | Implement only after governance and security gates |
 | AN-014 | Taxonomy seed vocabulary is broad and non-legal | Open | Steward review, boundary testing, and version migration plan |
 | AN-015 | Entity resolution safeguards need implementation | Open | Add conservative, evidence-specific human review; no identity inference from similarity |
-| AN-016 | Relationship self-link and endpoint integrity require runtime checks | Open | CI now exercises a synthetic self-link semantic check; enforce all endpoint constraints in service validation |
+| AN-016 | Relationship self-link and endpoint integrity require runtime checks | Open | CI now exercises a synthetic self-link semantic check; enforce all endpoint constraints in service validation |\n| AN-017 | Explorer data is embedded synthetic content and is not schema-backed | Open | Extract versioned fixtures, validate them against schemas, and add semantic reference and lifecycle tests |
 
 ## Inventory and consistency checks
 Flag missing manifest entries, missing files, untracked files, unexplained additions, renames, duplicate identifiers, broken references, schema/field-dictionary drift, stale taxonomy versions, and manifest drift. Review findings before changing or deleting project content.
