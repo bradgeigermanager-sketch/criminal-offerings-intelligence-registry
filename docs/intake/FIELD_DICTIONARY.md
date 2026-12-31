@@ -39,3 +39,6 @@ Distinguish observed account, alias, organization, and verified natural-person i
 
 ## Assessment
 Every assessment includes proposition, author, time, evidence references, rationale, confidence, status, reviewer, and revision history.
+
+## Browser prototype notes
+The prototype accepts only a synthetic-data demonstration. Source reference identifiers should be opaque controlled references (UUIDs or other approved reference keys), never raw evidence content or credentials. A production service must validate references against its authorized evidence integration.
