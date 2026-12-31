@@ -8,6 +8,8 @@
     "id":{"type":"string","format":"uuid"},
     "label":{"type":"string","minLength":3,"maxLength":300},
     "definition":{"type":"string","minLength":10,"maxLength":10000},
+    "rationale":{"type":["string","null"],"maxLength":5000},
+    "confidence":{"enum":["very_low","low","moderate","high","not_assessed"]},
     "inclusion_criteria":{"type":"array","items":{"type":"string"}},
     "exclusion_criteria":{"type":"array","items":{"type":"string"}},
     "known_variants":{"type":"array","items":{"type":"string"}},
