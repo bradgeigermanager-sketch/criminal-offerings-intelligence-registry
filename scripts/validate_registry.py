@@ -2,7 +2,8 @@
 import json
 import sys
 from pathlib import Path
-from jsonschema import FormatChecker\nfrom jsonschema.validators import Draft202012Validator
+from jsonschema import FormatChecker
+from jsonschema.validators import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
