@@ -1,0 +1,26 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Intake Observation",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["id","record_type","created_at","record_status","source_status","offering_kinds"],
+  "properties":{
+    "id":{"type":"string","format":"uuid"},
+    "record_type":{"const":"observation"},
+    "created_at":{"type":"string","format":"date-time"},
+    "observed_at":{"type":["string","null"],"format":"date-time"},
+    "record_status":{"enum":["draft","submitted","under_review","accepted","returned","rejected","withdrawn","archived"]},
+    "source_status":{"enum":["direct_observation","attributed_claim","third_party_report","derived_summary","unknown"]},
+    "verification_status":{"enum":["unverified","partially_correlated","corroborated","verified_for_defined_fact","disputed","unknown"]},
+    "offering_kinds":{"type":"array","uniqueItems":true,"minItems":1,"items":{"enum":["product","service","opportunity","information","access","package","unknown"]}},
+    "observed_title":{"type":["string","null"],"maxLength":500},
+    "observed_description":{"type":["string","null"],"maxLength":10000},
+    "normalized_description":{"type":["string","null"],"maxLength":10000},
+    "jurisdiction":{"type":["string","null"]},
+    "source_reference_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "offering_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "confidence":{"enum":["very_low","low","moderate","high","not_assessed"]},
+    "missingness":{"type":"object","additionalProperties":{"enum":["unknown","not_collected","withheld","not_applicable","pending_verification","disputed"]}},
+    "version":{"type":"integer","minimum":1}
+  }
+}
