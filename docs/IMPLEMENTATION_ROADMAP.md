@@ -1,31 +1,44 @@
 # Implementation Roadmap
 
 ## Phase 0 — Governance
-Confirm user roles, legal authority, jurisdictions, privacy impact, retention, evidence-system boundaries, and controlled vocabularies.
+Confirm lawful purpose, authority, jurisdiction, roles, privacy impact, retention, disclosure, evidence-system boundaries, and approved vocabularies.
 
 ## Phase 1 — Registry foundation
-Implement observation, offering, entity, and source-reference records; partial drafts; explicit missingness; stable identifiers; version history; audit events; schema validation.
+- [x] Separate observation, specific offering, generalized type, relationship assertion, and assessment concepts.
+- [x] Define partial drafts, explicit missingness, stable identifiers, versioning, and append-only review concepts.
+- [x] Add initial JSON Schemas and CI schema checks.
+- [ ] Implement authenticated storage, access controls, audit events, and referential integrity.
 
-## Phase 2 — Modular intake (prototype delivered)
-- [x] Five-step browser prototype for observation, specific offering, facilitation/impact, generalized category proposal, and review preview.
-- [x] Machine-readable 12-module form definition.
-- [x] Distinct observation, offering, and generalized-type proposal objects in the preview.
-- [x] Synthetic-data warning and no network submission or browser persistence.
-- [ ] Conditional rendering of all twelve modules from the JSON form definition.
-- [ ] Server-side validation, authenticated draft saving, and review queues.
+## Phase 2 — Modular intake
+- [x] Five-step synthetic-data-only browser prototype.
+- [x] Machine-readable twelve-module intake definition.
+- [x] Separate record objects in preview.
+- [ ] Render all twelve modules dynamically from the form definition.
+- [ ] Add conditional field logic, accessibility tests, server-side validation, and authorized draft saving.
 
-## Phase 3 — Classification and relationships
-- [x] Human-review matching and classification specification.
-- [x] Classification proposal schema.
-- [ ] Versioned taxonomy lookup and candidate retrieval service.
-- [ ] Typed relationship editor and evidence-linked graph projection.
-- [ ] Reviewer workflows for accept, reject, defer, split, merge, and supersede.
+## Phase 3 — Composite offerings and relationships
+- [x] Component decomposition specification.
+- [x] Relationship assertion schema and typed predicates.
+- [x] Explicit source-claim versus analyst-assessment distinction.
+- [ ] Implement relationship editor and graph projection.
+- [ ] Add runtime self-link, endpoint, temporal, and authorization checks.
 
-## Phase 4 — Evidence and governance
-Integrate controlled evidence references, authorization, audit, retention, redaction, and disclosure workflows. Complete privacy and security review before sensitive data is accepted.
+## Phase 4 — Taxonomy and classification
+- [x] Broad offering-type seed vocabulary.
+- [x] Taxonomy governance, boundary calibration, and change-log process.
+- [x] Classification proposal schema and human-review specification.
+- [ ] Implement versioned taxonomy browser, mapping history, candidate retrieval, and reviewer queue.
+- [ ] Benchmark retrieval quality and taxonomy drift without person-level scoring.
 
-## Phase 5 — Analysis
-Add authorized search, trend analysis, taxonomy coverage, graph projections, quality benchmarks, and reproducible report provenance.
+## Phase 5 — Quality and governance
+- [x] Lifecycle, review workflow, anomaly classes, quality rules, and API boundary specification.
+- [x] CI validator for schema documents, JSON data, and listed manifest paths.
+- [ ] Compare manifest to complete Git tree and detect unlisted files.
+- [ ] Add positive/negative instance fixtures, transition tests, and privacy/access tests.
+- [ ] Complete threat model, privacy review, and operational security validation.
+
+## Phase 6 — Authorized analysis
+Add permission-aware search, taxonomy coverage, aggregate trends, graph views, and reproducible reports. Keep public demo data synthetic. No automated person-level criminality or enforcement decisions.
 
 ## Acceptance gates
 No production use until legal/policy review, threat modeling, privacy review, access-control testing, evidence-handling validation, and user acceptance testing are complete. Public Pages must never contain real investigative or personal data.
