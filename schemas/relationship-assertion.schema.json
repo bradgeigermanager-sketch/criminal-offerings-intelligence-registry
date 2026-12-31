@@ -20,6 +20,4 @@
     "created_at":{"type":"string","format":"date-time"},
     "version":{"type":"integer","minimum":1}
   },
-  "allOf":[{"not":{"properties":{"subject_id":{"$ref":"#/$defs/self"},"object_id":{"$ref":"#/$defs/self"}}}}],
-  "$defs":{"self":{"type":"string","format":"uuid"}}
 }
