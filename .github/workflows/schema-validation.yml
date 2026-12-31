@@ -1,0 +1,37 @@
+name: Schema validation
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator
+        run: python -m pip install --disable-pip-version-check jsonschema
+      - name: Parse JSON and validate schema documents
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema.validators import Draft202012Validator
+          schema_files = sorted(Path("schemas").glob("*.schema.json"))
+          assert schema_files, "No JSON Schema files found"
+          for path in schema_files:
+              schema = json.loads(path.read_text(encoding="utf-8"))
+              Draft202012Validator.check_schema(schema)
+              print(f"VALID SCHEMA: {path}")
+          for path in Path("data").rglob("*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+              print(f"VALID JSON: {path}")
+          for path in Path("inventory").rglob("*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+              print(f"VALID JSON: {path}")
+          PY
