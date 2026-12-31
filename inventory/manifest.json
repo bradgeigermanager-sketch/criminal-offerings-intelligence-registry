@@ -155,6 +155,18 @@
     {
       "path": "ANOMALIES.md",
       "kind": "anomaly-register"
+    },
+    {
+      "path": "web/explorer.html",
+      "kind": "web-prototype"
+    },
+    {
+      "path": "docs/architecture/REGISTRY_EXPLORER.md",
+      "kind": "architecture"
+    },
+    {
+      "path": "tests/EXPLORER_ACCEPTANCE.md",
+      "kind": "acceptance-tests"
     }
   ]
-}
+}\n
