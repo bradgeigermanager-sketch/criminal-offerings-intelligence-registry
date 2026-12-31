@@ -63,11 +63,13 @@ if rel_schema:
     fixture_errors = list(checker.iter_errors(fixture))
     if fixture_errors:
         errors.extend(f"relationship fixture: {e.message}" for e in fixture_errors)
-    if fixture["subject_id"] == fixture["object_id"]:
-        errors.append("relationship fixture: self-link is not permitted")
+    def relationship_semantically_valid(record):
+        return record["subject_id"] != record["object_id"]
+    if not relationship_semantically_valid(fixture):
+        errors.append("relationship fixture: valid distinct endpoints rejected")
     self_link = dict(fixture, object_id=fixture["subject_id"])
-    if self_link["subject_id"] != self_link["object_id"]:
-        errors.append("relationship self-link semantic check failed")
+    if relationship_semantically_valid(self_link):
+        errors.append("relationship self-link incorrectly passed semantic validation")
 
 if errors:
     print("\nVALIDATION ERRORS")
