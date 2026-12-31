@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Generalized Offering Type",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["id","label","definition","status","version"],
+  "properties":{
+    "id":{"type":"string","format":"uuid"},
+    "label":{"type":"string","minLength":3,"maxLength":300},
+    "definition":{"type":"string","minLength":10,"maxLength":10000},
+    "inclusion_criteria":{"type":"array","items":{"type":"string"}},
+    "exclusion_criteria":{"type":"array","items":{"type":"string"}},
+    "known_variants":{"type":"array","items":{"type":"string"}},
+    "counterexamples":{"type":"array","items":{"type":"string"}},
+    "status":{"enum":["candidate","under_review","accepted","deprecated","superseded"]},
+    "supporting_offering_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "contradicting_observation_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "supersedes_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "version":{"type":"integer","minimum":1}
+  }
+}
