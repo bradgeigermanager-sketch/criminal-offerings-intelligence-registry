@@ -5,15 +5,15 @@ A configurable information-management framework for recording specific observed 
 > Status: Framework and synthetic-data-only browser prototype. This is not an operational case-management system and does not determine that a person, account, product, service, or opportunity is criminal.
 
 ## Start here
-- [Browser intake prototype](web/index.html) — synthetic data only.
+- [Browser intake prototype](web/index.html) — synthetic data only.\n- [Registry explorer](web/explorer.html) — synthetic categories, offerings, relationship assertions, and taxonomy history.
 - [Project charter](docs/PROJECT_CHARTER.md) · [Architecture](docs/ARCHITECTURE.md) · [API/service boundary](docs/architecture/API_CONTRACT.md)
-- [Composite offering decomposition](docs/architecture/COMPOSITE_OFFERINGS.md) · [Record lifecycle](docs/architecture/RECORD_LIFECYCLE.md)
+- [Composite offering decomposition](docs/architecture/COMPOSITE_OFFERINGS.md) · [Record lifecycle](docs/architecture/RECORD_LIFECYCLE.md) · [Registry explorer design](docs/architecture/REGISTRY_EXPLORER.md)
 - [Twelve-module intake](docs/intake/INTAKE_SERIES.md) · [Form definition](data/intake-form-definition.json) · [Field dictionary](docs/intake/FIELD_DICTIONARY.md)
 - [Generalization](docs/classification/GENERALIZATION.md) · [Matching and review](docs/classification/MATCHING_AND_REVIEW.md) · [Taxonomy governance](docs/classification/TAXONOMY_GOVERNANCE.md)
 - [Relationship model](docs/classification/RELATIONSHIPS.md) · [Relationship schema](schemas/relationship-assertion.schema.json)
 - [Evidence and provenance](docs/governance/EVIDENCE_AND_PROVENANCE.md) · [Safeguards](docs/governance/SAFEGUARDS.md) · [Review workflows](docs/governance/REVIEW_WORKFLOWS.md) · [Data quality](docs/governance/DATA_QUALITY_AND_ANOMALIES.md)
 - [Taxonomy seed](data/taxonomies/offering-type-seed.json) · [Taxonomy changelog](data/taxonomies/CHANGELOG.md)
-- [Schemas](schemas/README.md) · [Quality rules](tests/QUALITY_RULES.md) · [Acceptance tests](tests/INTAKE_ACCEPTANCE.md)
+- [Schemas](schemas/README.md) · [Quality rules](tests/QUALITY_RULES.md) · [Intake acceptance](tests/INTAKE_ACCEPTANCE.md) · [Explorer acceptance](tests/EXPLORER_ACCEPTANCE.md)
 - [Roadmap](docs/IMPLEMENTATION_ROADMAP.md) · [Inventory](INVENTORY.md) · [Anomalies](ANOMALIES.md)
 
 ## Core record distinctions
