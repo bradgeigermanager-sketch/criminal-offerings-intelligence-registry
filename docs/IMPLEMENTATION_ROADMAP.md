@@ -10,7 +10,7 @@ Confirm lawful purpose, authority, jurisdiction, roles, privacy impact, retentio
 - [ ] Implement authenticated storage, access controls, audit events, and referential integrity.
 
 ## Phase 2 — Modular intake
-- [x] Five-step synthetic-data-only browser prototype.
+- [x] Five-step synthetic-data-only browser prototype.\n- [x] Static synthetic registry explorer with category search, offering links, assertion filters, unresolved items, and taxonomy history.
 - [x] Machine-readable twelve-module intake definition.
 - [x] Separate record objects in preview.
 - [ ] Render all twelve modules dynamically from the form definition.
