@@ -22,7 +22,7 @@
 </div></fieldset>
 <div class="grid"><div><label for="observedAt">When observed</label><input id="observedAt" type="datetime-local"></div><div><label for="jurisdiction">Jurisdiction / broad scope</label><input id="jurisdiction" maxlength="200" placeholder="Unknown is acceptable"></div></div>
 <label for="sourceType">Source status</label><select id="sourceType"><option value="unknown">Unknown</option><option value="direct_observation">Direct observation</option><option value="attributed_claim">Claim attributed to source</option><option value="third_party_report">Third-party report</option><option value="derived_summary">Derived summary</option></select>
-<label for="sourceRef">Evidence/source reference ID (not a URL containing sensitive data)</label><input id="sourceRef" maxlength="200" placeholder="Optional controlled reference">
+<label for="sourceRef">Evidence/source reference key (opaque ID, UUID, or approved reference; never sensitive source content)</label><input id="sourceRef" maxlength="200" placeholder="Optional controlled reference">
 </section>
 <section class="panel hidden" data-step="2">
 <h2>2. Specific offering</h2><p class="hint">An offering record describes the particular item or proposal represented by one or more observations.</p>
@@ -63,16 +63,16 @@
 </main>
 <script>
 (()=>{
-const form=document.getElementById('intake');let step=1;const max=5;
+const form=document.getElementById('intake');let step=1;const max=5;const recordIds={observation:crypto.randomUUID(),offering:crypto.randomUUID(),proposal:crypto.randomUUID()};
 const $=id=>document.getElementById(id);
 const val=id=>$(id).value.trim();
 function selectedKinds(){return [...document.querySelectorAll('input[name="kind"]:checked')].map(x=>x.value)}
 function record(){
 const now=new Date().toISOString();
-const observation={id:crypto.randomUUID(),record_type:"observation",created_at:now,observed_at:$('observedAt').value?new Date($('observedAt').value).toISOString():null,record_status:"draft",source_status:val('sourceType'),verification_status:val('verification')||"unverified",offering_kinds:selectedKinds(),observed_title:val('title')||null,observed_description:val('description')||null,normalized_description:val('offeringDesc')||null,jurisdiction:val('jurisdiction')||null,source_reference_ids:val('sourceRef')?[val('sourceRef')]:[],offering_ids:[],confidence:val('confidence')||"not_assessed",version:1};
-const offering={id:crypto.randomUUID(),offering_kinds:selectedKinds(),name:val('offeringName')||val('title')||null,normalized_description:val('offeringDesc')||null,claimed_purpose:val('claimedPurpose')||null,assessed_function:val('assessedFunction')||null,status:val('offeringStatus'),dual_use_status:val('dualUse'),component_offering_ids:[],observation_ids:[observation.id],created_at:now,version:1};
+const observation={id:recordIds.observation,record_type:"observation",created_at:now,observed_at:$('observedAt').value?new Date($('observedAt').value).toISOString():null,record_status:"draft",source_status:val('sourceType'),verification_status:val('verification')||"unverified",offering_kinds:selectedKinds(),observed_title:val('title')||null,observed_description:val('description')||null,normalized_description:val('offeringDesc')||null,jurisdiction:val('jurisdiction')||null,source_reference_ids:val('sourceRef')?[val('sourceRef')]:[],offering_ids:[],confidence:val('confidence')||"not_assessed",version:1};
+const offering={id:recordIds.offering,offering_kinds:selectedKinds(),name:val('offeringName')||val('title')||null,normalized_description:val('offeringDesc')||null,claimed_purpose:val('claimedPurpose')||null,assessed_function:val('assessedFunction')||null,status:val('offeringStatus'),dual_use_status:val('dualUse'),component_offering_ids:[],observation_ids:[observation.id],created_at:now,version:1};
 observation.offering_ids=[offering.id];
-const proposal={id:crypto.randomUUID(),label:val('category')||null,definition:val('definition')||null,inclusion_criteria:val('inclusion').split('\n').map(x=>x.trim()).filter(Boolean),exclusion_criteria:val('exclusion').split('\n').map(x=>x.trim()).filter(Boolean),counterexamples:val('counterexamples').split('\n').map(x=>x.trim()).filter(Boolean),rationale:val('rationale')||null,status:"candidate",supporting_offering_ids:[offering.id],confidence:val('confidence')||"not_assessed",version:1};
+const proposal={id:recordIds.proposal,label:val('category')||null,definition:val('definition')||null,inclusion_criteria:val('inclusion').split('\n').map(x=>x.trim()).filter(Boolean),exclusion_criteria:val('exclusion').split('\n').map(x=>x.trim()).filter(Boolean),counterexamples:val('counterexamples').split('\n').map(x=>x.trim()).filter(Boolean),rationale:val('rationale')||null,status:"candidate",supporting_offering_ids:[offering.id],confidence:val('confidence')||"not_assessed",version:1};
 return {prototype_notice:"Synthetic/demo data only; not a case record",observation,offering,facilitation_summary:val('facilitation')||null,participant_roles:val('roles')||null,represented_benefit:val('benefit')||null,impact_summary:val('impact')||null,outcome_status:val('outcome'),generalized_type_proposal:proposal,review:{verification_status:val('verification'),confidence:val('confidence'),notes:val('reviewNotes')||null,status:"not_reviewed"}};
 }
 function updateSuggestions(){
