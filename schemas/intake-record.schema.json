@@ -17,7 +17,7 @@
     "observed_description":{"type":["string","null"],"maxLength":10000},
     "normalized_description":{"type":["string","null"],"maxLength":10000},
     "jurisdiction":{"type":["string","null"]},
-    "source_reference_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
+    "source_reference_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","minLength":1,"maxLength":200}},
     "offering_ids":{"type":"array","uniqueItems":true,"items":{"type":"string","format":"uuid"}},
     "confidence":{"enum":["very_low","low","moderate","high","not_assessed"]},
     "missingness":{"type":"object","additionalProperties":{"enum":["unknown","not_collected","withheld","not_applicable","pending_verification","disputed"]}},
